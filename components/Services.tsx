@@ -84,7 +84,7 @@ export default function Services() {
         <span className="micro svc-micro reveal">Already live — proof, not promises</span>
         <div className="proof-grid">
           <article className="proof-card reveal">
-            <Image src="/images/cosmocartt-live.jpg" alt="Screenshot of the live Cosmocartt e-commerce storefront"  width={1280} height={666} loading="lazy" />
+            <Image src="/images/cosmocartt-live.jpg" alt="Screenshot of the live Cosmocartt e-commerce storefront"  width={1280} height={800} loading="lazy" sizes="(max-width:860px) 92vw, 46vw" />
             <div className="proof-body">
               <h3 className="display">Cosmocartt</h3>
               <p><b>A live e-commerce store</b> for electronics and accessories in Chennai. I built its architecture, database, admin panel, checkout and APIs from scratch — proof I can ship a complete system, not just a front page.</p>
@@ -92,7 +92,7 @@ export default function Services() {
             </div>
           </article>
           <article className="proof-card reveal">
-            <Image src="/images/movesync-studio.jpg" alt="Screenshot of MoveSync, a live 3D web experience with AI companions"  width={1919} height={998} loading="lazy" />
+            <Image src="/images/movesync-studio.jpg" alt="Screenshot of MoveSync, a live 3D web experience with AI companions"  width={1280} height={800} loading="lazy" sizes="(max-width:860px) 92vw, 46vw" />
             <div className="proof-body">
               <h3 className="display">MoveSync</h3>
               <p><b>A live 3D web experience</b> with camera-based hand tracking and three AI companions. Proof I can build interactive, AI-powered software — the same skills behind chatbots, automation and smart features.</p>

@@ -206,11 +206,14 @@ function initPortfolio(LenisCtor: any) {
     btn.addEventListener("click",function(){stageGoTo(+btn.dataset.go);});
   });
   function renderStage(prog){
+    var sr2=stageSecEl.getBoundingClientRect();
+    stageSecEl.classList.toggle("stage-live",sr2.top<window.innerHeight*.55&&sr2.bottom>window.innerHeight*.45);
     var f=prog*(PROJECTS.length-1);
     lastStageF=f;
     var active=Math.round(f);
     stagePanelEls.forEach(function(panel,i){
       var d=f-i;
+      panel.style.visibility=(d<-1.02||d>1.02)?"hidden":"visible";
       if(d<0){
         /* incoming project wipes in from the right, over the one before it */
         panel.style.clipPath="inset(0 0 0 "+Math.min(100,-d*100)+"%)";
@@ -224,10 +227,10 @@ function initPortfolio(LenisCtor: any) {
         panel.style.filter="brightness("+(1-past*.38)+")";
       }
       var drift=Math.max(-1,Math.min(1,d));
-      stageInnerEls[i].style.transform="translateX("+(drift*-36)+"px)";
+      stageInnerEls[i].style.transform="translateX("+(drift*-14)+"px)";
       stageInnerEls[i].style.opacity=String(1-Math.max(0,Math.min(1,d))*.55);
       /* at rest the screenshot sits at scale 1 — the whole frame, nothing cropped */
-      if(stageMediaEls[i])stageMediaEls[i].style.transform="scale("+(1+Math.abs(drift)*.1)+")";
+      if(stageMediaEls[i])stageMediaEls[i].style.transform="scale("+(1+Math.abs(drift)*.03)+")";
     });
     stageBarFills.forEach(function(fill,i){
       fill.style.transform="scaleX("+Math.max(0,Math.min(1,f-i+1))+")";
@@ -275,7 +278,7 @@ function initPortfolio(LenisCtor: any) {
    {s:"Fa",n:"FastAPI",d:[3]},
    {s:"Jv",n:"Java",d:[3]},
    {s:"C",n:"C",d:[3]},
-   {s:"C+",n:"C++",d:[3]},
+   {s:"C++",n:"C++",d:[3]},
    {s:"Sy",n:"System design",d:[3],wide:true}
   ];
   var legendEl=document.getElementById("toolLegend");
@@ -573,7 +576,7 @@ function initPortfolio(LenisCtor: any) {
       m.el.style.transform="perspective(1050px) rotateX("+(srx+m.rx).toFixed(3)+"deg) rotateY("+(sry+m.ry).toFixed(3)+"deg) translateY("+(ty+m.lift).toFixed(2)+"px) scale("+sc.toFixed(4)+")";
       if(m.img){
         var id=Math.max(-.7,Math.min(.7,d));
-        m.img.style.transform="translateY("+(-id*15).toFixed(2)+"px) scale("+(1.12+Math.abs(m.lift)*.004).toFixed(4)+")";
+        m.img.style.transform="translateY("+(-id*6).toFixed(2)+"px) scale("+(1.04+Math.abs(m.lift)*.002).toFixed(4)+")";
       }
     });
   }
@@ -592,7 +595,7 @@ function initPortfolio(LenisCtor: any) {
     heroName.style.opacity=String(1-hp*.9);
 
     /* manifesto ghost slide */
-    ghostWrap.style.transform="translateX("+((0.01-t.ghost*.14)*100)+"vw)";
+    ghostWrap.style.transform="translateX("+((1-t.ghost)*3)+"vw)";
 
     /* featured panel slides over, softened */
     featuredPanel.style.transform="translateY("+((1-t.featured)*90)+"px) scale("+(0.985+t.featured*.015)+")";
@@ -618,23 +621,23 @@ function initPortfolio(LenisCtor: any) {
     for(var i=0;i<cards.length;i++){
       var cw=cards[i].offsetWidth;
       var centre=(cards[i].offsetLeft+tx+cw/2-viewW/2)/(viewW/2);
-      var rotY=Math.max(-38,Math.min(38,centre*-34));
-      var dip=Math.abs(centre)*26;
+      var rotY=Math.max(-16,Math.min(16,centre*-14));
+      var dip=Math.abs(centre)*10;
       cards[i].style.transform="rotateY("+rotY+"deg) translateY("+dip+"px)";
     }
 
     /* works ring rotate + collapse */
     var gp=t.ring;
-    var radius=Math.min(viewW,vh)*.335;
-    var collapse=clamp01((gp-.72)/.28);
-    var rNow=radius*(1-collapse*.82);
+    var radius=Math.max(90,Math.min(viewW*.5-120,vh*.34,430));
+    var collapse=clamp01((gp-.8)/.2)*.45;
+    var rNow=radius*(1-collapse*.45);
     var base=gp*300;
     ringCards.forEach(function(card,i){
       var ang=(base+i*60)*Math.PI/180;
       var x=Math.cos(ang)*rNow, y=Math.sin(ang)*rNow*.82;
       var depth=Math.sin(ang);
-      card.style.transform="translate("+x+"px,"+y+"px) rotate("+(depth*14)+"deg) scale("+((1-collapse*.25)*(1+depth*.05))+")";
-      card.style.opacity=String(1-collapse*.35);
+      card.style.transform="translate("+x+"px,"+y+"px) rotate("+(depth*7)+"deg) scale("+((1-collapse*.12)*(1+depth*.04))+")";
+      card.style.opacity=String(1-collapse*.2);
       /* front of the ring passes in front of the title, back passes behind it */
       card.style.zIndex=String(depth>0?41+Math.round(depth*4):10+Math.round(depth*5));
     });
