@@ -2,7 +2,7 @@
 
 Personal portfolio of **Jashwanth**, a freelance full-stack developer and AI/ML
 developer in Chennai, India. Black/white editorial design with scroll motion:
-silhouette hero, Works '26 ring, full-screen project stage, periodic-table
+huge 3D JASHWANTH hero, Works '26 ring, full-screen project stage, periodic-table
 Toolkit, and a client-facing services section (websites, e-commerce, web apps,
 dashboards, APIs, AI/ML features, RAG chatbots, business automation).
 
@@ -92,7 +92,7 @@ components/           Loader, SiteHeader, Hero, About, Manifesto,
 lib/site.ts           site constants, SEO keywords, structured data
 public/
   Jashwanth-Resume.pdf
-  images/             silhouette, portrait, project screenshots
+  images/             portrait, project screenshots
 ```
 
 ## Contact
