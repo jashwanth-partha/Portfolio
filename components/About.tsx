@@ -6,7 +6,7 @@ export default function About() {
 <section className="about" id="about">
     <div className="about-grid">
       <h2 className="display reveal">About</h2>
-      <Image className="about-img reveal" src="/images/jashwanth-about.webp" alt="Black-and-white portrait of Jashwanth" width={720} height={900} loading="lazy" sizes="(max-width:860px) 76vw, 360px" />
+      <Image className="about-img reveal" src="/images/jashwanth-about.webp" alt="Black-and-white portrait of Jashwanth" width={500} height={625} quality={90} loading="lazy" sizes="(max-width:820px) min(76vw,300px), (max-width:1024px) 300px, 320px" />
       <h2 className="display right reveal">Me</h2>
     </div>
     <div className="about-cols">

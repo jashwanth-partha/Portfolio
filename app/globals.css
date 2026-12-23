@@ -549,3 +549,16 @@ nav.pillnav,.socials{background:rgba(255,255,255,.06)}
   .stage-actions .pill{flex:1 1 auto;justify-content:center}
   .legend-btn{flex-basis:calc(50% - 4px)}
 }
+
+/* About portrait fix (2026-12-23): whole 4/5 portrait fits viewport, heading aligned */
+.about-grid{grid-template-areas:"about portrait me";align-items:center}
+.about-grid>h2:first-child{grid-area:about;justify-self:start}
+.about-grid>h2.right{grid-area:me;justify-self:end;text-align:right}
+.about-img{grid-area:portrait;justify-self:center;width:min(320px,28vw,52svh);height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center}
+@media(max-width:1024px){.about-img{width:min(300px,32vw,52svh)}}
+@media(max-width:820px){
+  .about-grid{grid-template-columns:1fr 1fr;grid-template-areas:"about me" "portrait portrait";justify-items:center;row-gap:28px}
+  .about-grid>h2:first-child{justify-self:end}
+  .about-grid>h2.right{justify-self:start;text-align:left}
+  .about-img{width:min(300px,76vw,52svh)}
+}
