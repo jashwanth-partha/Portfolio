@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   creator: "Jashwanth",
   publisher: "Jashwanth",
   category: "technology",
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/" },  verification: {    google: "rOi5aZhiPdK835xXwOp0qCyqHVJWuJLAyUNFyJ8xT8I",  },
   robots: {
     index: true,
     follow: true,
